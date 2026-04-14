@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  input[type="datetime-local"],
+  input[type="date"],
+  input[type="number"],
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    /* Prevent iOS zoom on focus */
+    font-size: 16px;
+  }
+  
+  @media (min-width: 640px) {
+    input, select, textarea {
+      font-size: 13px;
+    }
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,144,42,0.3); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(201,144,42,0.5); }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#182D48] border border-white/10 rounded-xl;
+  }
+  
+  .section-label {
+    @apply text-[10px] font-bold text-gold tracking-widest uppercase;
+  }
+  
+  .form-input {
+    @apply w-full bg-[#162440] border border-white/10 rounded-lg px-3 py-2.5
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/20
+           transition-colors;
+  }
+  
+  .form-label {
+    @apply block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5;
+  }
+  
+  .btn-primary {
+    @apply bg-gold hover:bg-gold-light text-navy font-semibold
+           px-4 py-2 rounded-lg text-sm transition-colors
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent border border-white/15 text-slate-300
+           hover:bg-white/5 hover:text-white
+           px-4 py-2 rounded-lg text-sm transition-colors;
+  }
+  
+  .btn-danger {
+    @apply bg-red-900/30 border border-red-700/40 text-red-300
+           hover:bg-red-900/50
+           px-4 py-2 rounded-lg text-sm transition-colors;
+  }
+
+  .pill {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full 
+           text-[10px] font-semibold border;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-slate-800 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+}
